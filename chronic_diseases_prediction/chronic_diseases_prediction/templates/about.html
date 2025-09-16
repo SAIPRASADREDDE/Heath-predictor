@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Chronic Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Center the table */
+        .table-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            text-align: left;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+            </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/predict">Prediction</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>About the Chronic Disease Prediction System</h1>
+        <p>Leveraging Machine Learning for Early Disease Detection</p>
+    </header>
+
+    <section class="content">
+        <h2>Project Overview</h2>
+        <p>
+            The "Chronic Disease Prediction System" is a web-based application that helps users predict 
+            the risk of chronic diseases based on their health metrics. By inputting key parameters 
+            such as "age, BMI, blood pressure, glucose levels, cholesterol, and lifestyle habits", 
+            users receive predictions generated using "machine learning algorithms".
+        </p>
+
+        <h2>How It Works</h2>
+        <p>
+            Users provide health-related inputs (e.g., BMI, BP, glucose, cholesterol).
+            The system **normalizes the data using a trained **scaler model.
+            A machine learning model analyzes the input and predicts the likelihood of a disease.
+            The system returns the **most probable chronic disease** based on the trained dataset.
+        </p>
+
+        <h2>Input Fields and Their Meaning</h2>
+        <p>The system requires the following health parameters as input:</p>
+
+        <!-- Table Wrapper for Centering -->
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><strong>Age</strong></td>
+                    <td>The age of the individual.</td>
+                </tr>
+                <tr>
+                    <td><strong>BMI</strong></td>
+                    <td>Body Mass Index, a measure of body fat based on height and weight.</td>
+                </tr>
+                <tr>
+                    <td><strong>Glucose</strong></td>
+                    <td>Blood glucose level, an important factor for diabetes risk.</td>
+                </tr>
+                <tr>
+                    <td><strong>BP (Blood Pressure)</strong></td>
+                    <td>Blood pressure level, indicating hypertension risk.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cholesterol</strong></td>
+                    <td>Cholesterol level in the blood, associated with heart diseases.</td>
+                </tr>
+                <tr>
+                    <td><strong>Smoking</strong></td>
+                    <td>Whether the person smokes (1 = Yes, 0 = No).</td>
+                </tr>
+                <tr>
+                    <td><strong>Exercise</strong></td>
+                    <td>Whether the person engages in regular exercise (1 = Yes, 0 = No).</td>
+                </tr>
+                <tr>
+                    <td><strong>Kidney Issue</strong></td>
+                    <td>History of kidney-related problems (1 = Yes, 0 = No).</td>
+                </tr>
+                <tr>
+                    <td><strong>Lung Issue</strong></td>
+                    <td>History of lung diseases (1 = Yes, 0 = No).</td>
+                </tr>
+                <tr>
+                    <td><strong>Family History</strong></td>
+                    <td>Whether there is a family history of chronic diseases (1 = Yes, 0 = No).</td>
+                </tr>
+                <tr>
+                    <td><strong>Obesity</strong></td>
+                    <td>Whether the person is classified as obese (1 = Yes, 0 = No).</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Chronic Disease Prediction System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

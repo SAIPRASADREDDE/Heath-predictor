@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Chronic Diseases</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .predict-section {
+            text-align: center;
+            margin: 70px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input {
+            padding: 8px;
+            width: 350px;
+            text-align: center;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/predict">Prediction</a></li>
+        </ul>
+    </nav>
+
+    <section class="predict-section">
+        <h2>Chronic Diseases Prediction</h2>
+        <form id="prediction-form" class="form-container">
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="Age" required>
+            </div>
+
+            <div class="form-group">
+                <label>BMI</label>
+                <input type="number" step="0.01" name="BMI" required>
+            </div>
+
+            <div class="form-group">
+                <label>Glucose</label>
+                <input type="number" name="Glucose" required>
+            </div>
+
+            <div class="form-group">
+                <label>BP</label>
+                <input type="number" name="BP" required>
+            </div>
+
+            <div class="form-group">
+                <label>Cholesterol</label>
+                <input type="number" name="Cholesterol" required>
+            </div>
+
+            <div class="form-group">
+                <label>Smoking (1-Yes, 0-No)</label>
+                <input type="number" name="Smoking" required>
+            </div>
+
+            <div class="form-group">
+                <label>Exercise (1-Yes, 0-No)</label>
+                <input type="number" name="Exercise" required>
+            </div>
+
+            <div class="form-group">
+                <label>Kidney Issue (1-Yes, 0-No)</label>
+                <input type="number" name="Kidney Issue" required>
+            </div>
+
+            <div class="form-group">
+                <label>Lung Issue (1-Yes, 0-No)</label>
+                <input type="number" name="Lung Issue" required>
+            </div>
+
+            <div class="form-group">
+                <label>Family History (1-Yes, 0-No)</label>
+                <input type="number" name="Family History" required>
+            </div>
+
+            <div class="form-group">
+                <label>Obesity (1-Yes, 0-No)</label>
+                <input type="number" name="Obesity" required>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+        <h1 id="result"></h1>
+    </section>
+
+    <script>
+        document.getElementById('prediction-form').onsubmit = function(event) {
+            event.preventDefault();
+            fetch('/predict', {
+                method: 'POST',
+                body: new FormData(this),
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = 'Predicted Disease: ' + data.prediction;
+            })
+            .catch(() => {
+                document.getElementById('result').innerText = 'Error occurred during prediction.';
+            });
+        };
+    </script>
+
+</body>
+</html>
